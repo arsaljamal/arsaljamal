@@ -9,7 +9,7 @@ Outside work I build **open-source tools that make AI agents reliable**. One ide
 
 #### 🖐️ [localhand](https://github.com/arsaljamal/localhand): an assistant that lives on your Mac, not in the cloud
 
-A Rust agent you talk to. Press ⌥Space, speak, and a small floating pill shows each step it takes. It reads freely, **asks before it writes a file or runs a command** (say yes or no), and logs every step. The model (Ollama), speech to text (Whisper) and the voice all run on the Mac. Your 👍 and corrections become training data for its own model, [localhand-model](https://github.com/arsaljamal/localhand-model).
+A Rust agent you talk to. Press ⌥Space, speak, and a small floating pill shows each step it takes. It reads freely, **asks before it writes a file or runs a command** (say yes or no), and logs every step. The model (Ollama), speech to text (Whisper) and the voice all run on the Mac. Your 👍 and corrections become training data for its own private model.
 
 `Rust` `egui` `Whisper` `Ollama` `AI agents` `MLX fine-tuning`
 
