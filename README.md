@@ -7,11 +7,17 @@ Outside work I build **open-source tools that make AI agents reliable**. One ide
 
 ---
 
-#### 🖐️ [localhand](https://github.com/arsaljamal/localhand): an assistant that lives on your Mac, not in the cloud
+#### 🖐️ [localhand](https://github.com/arsaljamal/localhand): a private assistant that learns from you
 
-A Rust agent you talk to. Press ⌥Space, speak, and a small floating pill shows each step it takes. It reads freely, **asks before it writes a file or runs a command** (say yes or no), and logs every step. The model (Ollama), speech to text (Whisper) and the voice all run on the Mac. Your 👍 and corrections become training data for its own private model.
+A voice assistant in Rust that runs entirely on your Mac: press ⌥Space, speak, and a small floating pill shows each step it takes. It reads freely, **asks before it changes anything**, never opens folders that hold keys, and logs every step. Nothing leaves the machine.
 
-`Rust` `egui` `Whisper` `Ollama` `AI agents` `MLX fine-tuning`
+It learns as you use it: it **remembers** what you tell it (memory in levels, searched by meaning), corrects names it mishears, and your 👍 and corrections become training data. Next: it practises at night, **checks its own answers with real tools**, and keeps a new version only if it scores higher on fixed tests.
+
+I'm also building its **LLM engine from scratch in Rust**, one part at a time (tokenizer, transformer, KV cache, quantisation), each proved against a reference and measured. Research paper in progress.
+
+<a href="https://github.com/arsaljamal/localhand"><img src="https://github.com/arsaljamal/localhand/raw/main/docs/img/pill-listening.png" width="420" alt="localhand listening"></a> <a href="https://github.com/arsaljamal/localhand"><img src="https://github.com/arsaljamal/localhand/raw/main/docs/img/pill-asking.png" width="420" alt="localhand asking before it runs a command"></a>
+
+`Rust` `egui` `Whisper` `Ollama` `embeddings` `MLX fine-tuning` `AI agents`
 
 #### 🛡️ [repovet](https://github.com/arsaljamal/repovet): check a repo before you use it
 
