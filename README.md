@@ -1,10 +1,23 @@
 ### Hi, I'm Arsal 👋
 
-Senior software engineer, 10+ years building backends that stay up: Go, Java and Python, distributed systems, reliability.
+Senior software engineer, 10+ years building backends that stay up: Go, Java, Python and now Rust; distributed systems and reliability.
 At work I run an authentication and notification platform handling **~9M logins and ~14M notifications a day at 99.99%**.
-Outside work I build **open-source tools for working with AI agents**, in Go, with real results published.
+
+Outside work I build **open-source tools that make AI agents reliable**. One idea runs through all of them: **prove, don't guess**. Every claim an agent makes should point to the evidence behind it, and anything it changes should be checked by a person first.
 
 ---
+
+#### 🖐️ [localhand](https://github.com/arsaljamal/localhand): an assistant that lives on your Mac, not in the cloud
+
+A Rust agent you talk to. Press ⌥Space, speak, and a small floating pill shows each step it takes. It reads freely, **asks before it writes a file or runs a command** (say yes or no), and logs every step. The model (Ollama), speech to text (Whisper) and the voice all run on the Mac. Your 👍 and corrections become training data for its own model, [localhand-model](https://github.com/arsaljamal/localhand-model).
+
+`Rust` `egui` `Whisper` `Ollama` `AI agents` `MLX fine-tuning`
+
+#### 🛡️ [repovet](https://github.com/arsaljamal/repovet): check a repo before you use it
+
+People share new AI tools every day and others install them unchecked. `repovet check owner/name` gives a verdict (**use / use with care / avoid**), and every alert shows its proof: file and line, advisory, or the exact script. It finds vulnerable dependencies (OSV), committed secrets, code that runs on install, and **hidden instructions aimed at AI agents** in MCP tools.
+
+`Rust` `security` `OSV` `MCP` `supply chain`
 
 #### 🔍 [grasp](https://github.com/arsaljamal/grasp): review what your coding agent did, decision by decision
 
@@ -32,11 +45,11 @@ Keyword search (Postgres) plus meaning search (pgvector), merged with Reciprocal
 
 #### What I work with
 
-- **Languages:** Go · Java · Python · Kotlin
+- **Languages:** Go · Rust · Java · Python · Kotlin
 - **Systems:** microservices · gRPC · Kafka · Pub/Sub · dead-letter queues and retries · rate limiting
 - **Reliability:** SLOs · Prometheus · Grafana · OpenTelemetry · alerting as code
 - **Cloud:** Kubernetes · Terraform · GCP · AWS
-- **AI:** agents and harnesses · MCP · RAG · vector search · retrieval evals
+- **AI:** agents and harnesses · MCP · RAG · vector search · evals · local models (Ollama, Whisper) · fine-tuning with MLX
 
 #### Elsewhere
 
