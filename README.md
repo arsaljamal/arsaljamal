@@ -1,62 +1,46 @@
 ### Hi, I'm Arsal 👋
 
-Senior software engineer, 10+ years building backends that stay up: Go, Java, Python and now Rust; distributed systems and reliability.
-At work I run an authentication and notification platform handling **~9M logins and ~14M notifications a day at 99.99%**.
+Senior backend engineer, 10+ years in Go, Java and Python, now Rust. By day I run an authentication and notification platform at millions of requests a day. In my own time I build **open-source tools that make AI agents reliable**, on one rule: **prove, don't guess**.
 
-Outside work I build **open-source tools that make AI agents reliable**. One idea runs through all of them: **prove, don't guess**. Every claim an agent makes should point to the evidence behind it, and anything it changes should be checked by a person first.
+> **Recent results, each one measured**
+> - Same 8B model on a laptop, **27% → 60%** on 15 hard agent tasks, by fixing the harness, not the weights
+> - Own tokenizer in Rust: **identical** to the official Qwen3 one on 5.2M tokens
+> - Own model loader: all **8.19 billion** weights bit-identical to llama.cpp's reader
+> - Hybrid search: **NDCG@10 0.738** vs 0.689 keyword-only, on 233K human labels
 
 ---
 
-#### 🖐️ [localhand](https://github.com/arsaljamal/localhand): a private assistant that learns from you
+#### 🖐️ [localhand](https://github.com/arsaljamal/localhand): a private AI assistant that learns from you
+Runs entirely on your Mac: press ⌥Space and speak. It reads freely, **asks before it changes anything**, and learns from your corrections. I'm building its LLM engine from scratch in Rust, each part proved against a reference.
 
-A voice assistant in Rust that runs entirely on your Mac: press ⌥Space, speak, and a small floating pill shows each step it takes. It reads freely, **asks before it changes anything**, never opens folders that hold keys, and logs every step. Nothing leaves the machine.
+<a href="https://github.com/arsaljamal/localhand"><img src="https://github.com/arsaljamal/localhand/raw/main/docs/img/pill-asking.png" width="420" alt="localhand asking before it runs a command"></a>
 
-It learns as you use it: it **remembers** what you tell it (memory in levels, searched by meaning), corrects names it mishears, and your 👍 and corrections become training data. Next: it practises at night, **checks its own answers with real tools**, and keeps a new version only if it scores higher on fixed tests.
-
-I'm also building its **LLM engine from scratch in Rust**, one part at a time (tokenizer, transformer, KV cache, quantisation), each proved against a reference and measured. Research paper in progress.
-
-<a href="https://github.com/arsaljamal/localhand"><img src="https://github.com/arsaljamal/localhand/raw/main/docs/img/pill-listening.png" width="420" alt="localhand listening"></a> <a href="https://github.com/arsaljamal/localhand"><img src="https://github.com/arsaljamal/localhand/raw/main/docs/img/pill-asking.png" width="420" alt="localhand asking before it runs a command"></a>
-
-`Rust` `egui` `Whisper` `Ollama` `embeddings` `MLX fine-tuning` `AI agents`
+`Rust` `local LLMs` `agents` `evals` `Whisper` `fine-tuning`
 
 #### 🛡️ [repovet](https://github.com/arsaljamal/repovet): check a repo before you use it
+`repovet check owner/name` → **use / use with care / avoid**, with file-and-line proof for every alert: vulnerable dependencies, committed secrets, install-time scripts, hidden instructions aimed at AI agents.
 
-People share new AI tools every day and others install them unchecked. `repovet check owner/name` gives a verdict (**use / use with care / avoid**), and every alert shows its proof: file and line, advisory, or the exact script. It finds vulnerable dependencies (OSV), committed secrets, code that runs on install, and **hidden instructions aimed at AI agents** in MCP tools.
-
-`Rust` `security` `OSV` `MCP` `supply chain`
+`Rust` `security` `supply chain` `MCP`
 
 #### 🔍 [grasp](https://github.com/arsaljamal/grasp): review what your coding agent did, decision by decision
+Shows what the software does now versus before (real outputs, not the agent's summary), then Approve / Reject per decision and sends rejections back to the agent.
 
-AI writes code faster than people can review it. grasp shows **what the software does now compared with before** (real outputs, not the agent's summary), walks you through each decision with Approve / Reject, warns you what the change could break, and sends rejections back to the agent. Works with Claude Code sessions and plain pull requests.
+<a href="https://github.com/arsaljamal/grasp"><img src="https://github.com/arsaljamal/grasp/raw/main/docs/img/watch.gif" width="560" alt="grasp replaying an agent session"></a>
 
-<a href="https://github.com/arsaljamal/grasp"><img src="https://github.com/arsaljamal/grasp/raw/main/docs/img/watch.gif" width="640" alt="grasp replaying an agent session as a reel"></a>
-
-`Go` `MCP` `Claude Code hooks` `git worktrees` `single-file web UI`
+`Go` `MCP` `Claude Code`
 
 #### 🚨 [Drill Down Harness](https://github.com/arsaljamal/drill-down-harness): an AI on-call investigator
+When a page fires, it checks the right systems and drills down to the cause, and it has to **show evidence before it reports**. Any model, tools over MCP, every step traced.
 
-When a page fires at 3 a.m., it checks the right systems, proposes how to contain the damage, and drills down to the cause. It has to **show evidence before it reports**. Any model (Claude, OpenAI, local via Ollama), tools over MCP, every step traced with OpenTelemetry.
-
-<a href="https://github.com/arsaljamal/drill-down-harness"><img src="https://github.com/arsaljamal/drill-down-harness/raw/main/docs/img/viewer.gif" width="640" alt="An investigation replayed in the Drill Down viewer"></a>
-
-`Go` `AI agents` `MCP` `OpenTelemetry` `Prometheus` `Loki` `Tempo`
+`Go` `agents` `MCP` `OpenTelemetry` `SRE`
 
 #### 🛒 [aisle](https://github.com/arsaljamal/aisle): hybrid product search with RAG, built to be measured and broken
+Postgres keyword search plus pgvector, merged with Reciprocal Rank Fusion, behind gRPC. It has break switches, so the investigator above has real incidents to find.
 
-Keyword search (Postgres) plus meaning search (pgvector), merged with Reciprocal Rank Fusion, behind a gRPC API. Scored on **233K human relevance labels**: hybrid reaches **NDCG@10 0.738** vs 0.689 for keyword alone. It has break switches, so the investigator above has real incidents to find.
-
-`Go` `gRPC` `PostgreSQL` `pgvector` `RAG` `Ollama` `Grafana`
+`Go` `RAG` `pgvector` `gRPC`
 
 ---
 
-#### What I work with
-
-- **Languages:** Go · Rust · Java · Python · Kotlin
-- **Systems:** microservices · gRPC · Kafka · Pub/Sub · dead-letter queues and retries · rate limiting
-- **Reliability:** SLOs · Prometheus · Grafana · OpenTelemetry · alerting as code
-- **Cloud:** Kubernetes · Terraform · GCP · AWS
-- **AI:** agents and harnesses · MCP · RAG · vector search · evals · local models (Ollama, Whisper) · fine-tuning with MLX
-
-#### Elsewhere
+**Work with:** Go · Rust · Java · Python · Kotlin · gRPC · Kafka · Kubernetes · Terraform · GCP · AWS · Prometheus · Grafana · OpenTelemetry · agents · MCP · RAG · evals
 
 [LinkedIn](https://www.linkedin.com/in/arsal-jamal-7858125a) · arsaljamal2348@gmail.com
